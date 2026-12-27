@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-26 11:16:36",
-  "as_of": "2026-12-26",
+  "generated_at": "2026-12-27 11:16:38",
+  "as_of": "2026-12-27",
   "sources": {
     "direct": {
       "name": "东方财富基金公告 + 本地基金目录",
       "url": "https://fund.eastmoney.com/gonggao/",
-      "as_of": "2026-12-26"
+      "as_of": "2026-12-27"
     },
     "distribution": {
       "name": "天天基金 基金档案页",
       "url": "https://fund.eastmoney.com/",
-      "as_of": "2026-12-26"
+      "as_of": "2026-12-27"
     }
   },
   "declared": {
@@ -4266,7 +4266,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 2.16,
       "track_target": "恒生科技指数",
       "performance": {
         "one_month": null,
@@ -4304,7 +4304,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 1.62,
       "track_target": "纳斯达克100指数",
       "performance": {
         "one_month": null,
@@ -4342,7 +4342,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 2.08,
       "track_target": "恒生科技指数",
       "performance": {
         "one_month": null,
@@ -4380,7 +4380,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 1.63,
       "track_target": "纳斯达克100指数",
       "performance": {
         "one_month": null,
@@ -4456,7 +4456,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 2.17,
       "track_target": "恒生科技指数",
       "performance": {
         "one_month": null,
@@ -4494,7 +4494,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 2.04,
       "track_target": "恒生科技指数",
       "performance": {
         "one_month": null,
@@ -4570,7 +4570,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 1.76,
       "track_target": "纳斯达克100指数",
       "performance": {
         "one_month": null,
@@ -4608,7 +4608,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 2.11,
       "track_target": "恒生科技指数",
       "performance": {
         "one_month": null,
@@ -4646,7 +4646,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 10.59,
       "track_target": "富时亚太低碳精选指数",
       "performance": {
         "one_month": null,
@@ -5292,7 +5292,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 1.28,
       "track_target": "标准普尔500指数",
       "performance": {
         "one_month": null,
@@ -5330,7 +5330,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 3.02,
       "track_target": "恒生科技指数",
       "performance": {
         "one_month": null,
@@ -5368,7 +5368,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 1.52,
       "track_target": "纳斯达克100指数",
       "performance": {
         "one_month": null,
@@ -5406,7 +5406,7 @@
       "channel_note": null,
       "limit_group": "AN202612041832352834",
       "on_exchange": false,
-      "tracking_error": null,
+      "tracking_error": 1.7,
       "track_target": "纳斯达克100指数",
       "performance": {
         "one_month": null,
@@ -7479,5 +7479,46 @@
       "fund_url": "https://fund.eastmoney.com/539003.html"
     }
   ],
-  "collect_errors": []
+  "collect_errors": [
+    {
+      "stage": "announcement-list",
+      "code": "000834",
+      "error": "fetch failed"
+    },
+    {
+      "stage": "announcement-list",
+      "code": "006075",
+      "error": "fetch failed"
+    },
+    {
+      "stage": "announcement-list",
+      "code": "000614",
+      "error": "fetch failed"
+    },
+    {
+      "stage": "announcement-list",
+      "code": "008401",
+      "error": "fetch failed"
+    },
+    {
+      "stage": "announcement-list",
+      "code": "013309",
+      "error": "fetch failed"
+    },
+    {
+      "stage": "announcement-list",
+      "code": "019737",
+      "error": "fetch failed"
+    },
+    {
+      "stage": "announcement-list",
+      "code": "023035",
+      "error": "fetch failed"
+    },
+    {
+      "stage": "announcement-list",
+      "code": "027165",
+      "error": "fetch failed"
+    }
+  ]
 }
