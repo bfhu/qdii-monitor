@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-27 11:16:38",
-  "as_of": "2026-12-27",
+  "generated_at": "2026-12-28 11:16:25",
+  "as_of": "2026-12-28",
   "sources": {
     "direct": {
       "name": "东方财富基金公告 + 本地基金目录",
       "url": "https://fund.eastmoney.com/gonggao/",
-      "as_of": "2026-12-27"
+      "as_of": "2026-12-28"
     },
     "distribution": {
       "name": "天天基金 基金档案页",
       "url": "https://fund.eastmoney.com/",
-      "as_of": "2026-12-27"
+      "as_of": "2026-12-28"
     }
   },
   "declared": {
@@ -659,13 +659,13 @@
       "tracking_error": 2.12,
       "track_target": "恒生科技指数",
       "performance": {
-        "one_month": 6.28,
+        "one_month": 3.64,
         "three_months": -17.35,
-        "six_months": -19.09,
+        "six_months": -20.32,
         "one_year": -37.01,
         "three_years": -7.58,
         "since_inception": -1.77,
-        "as_of": "2026-12-25",
+        "as_of": "2026-12-24",
         "scale_billion": 9.41,
         "scale_as_of": "2026-09-30"
       },
@@ -697,13 +697,13 @@
       "tracking_error": 2.14,
       "track_target": "恒生科技指数",
       "performance": {
-        "one_month": 6.24,
+        "one_month": 3.6,
         "three_months": -17.41,
-        "six_months": -19.21,
+        "six_months": -20.44,
         "one_year": -37.23,
         "three_years": -6.78,
         "since_inception": -1.31,
-        "as_of": "2026-12-25",
+        "as_of": "2026-12-24",
         "scale_billion": 6.92,
         "scale_as_of": "2026-09-30"
       },
@@ -4684,7 +4684,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": 4.22,
+      "tracking_error": null,
       "track_target": "法兰克福DAX指数",
       "performance": {
         "one_month": null,
@@ -4722,7 +4722,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": 6.54,
+      "tracking_error": null,
       "track_target": "东京日经225指数",
       "performance": {
         "one_month": null,
@@ -7479,46 +7479,5 @@
       "fund_url": "https://fund.eastmoney.com/539003.html"
     }
   ],
-  "collect_errors": [
-    {
-      "stage": "announcement-list",
-      "code": "000834",
-      "error": "fetch failed"
-    },
-    {
-      "stage": "announcement-list",
-      "code": "006075",
-      "error": "fetch failed"
-    },
-    {
-      "stage": "announcement-list",
-      "code": "000614",
-      "error": "fetch failed"
-    },
-    {
-      "stage": "announcement-list",
-      "code": "008401",
-      "error": "fetch failed"
-    },
-    {
-      "stage": "announcement-list",
-      "code": "013309",
-      "error": "fetch failed"
-    },
-    {
-      "stage": "announcement-list",
-      "code": "019737",
-      "error": "fetch failed"
-    },
-    {
-      "stage": "announcement-list",
-      "code": "023035",
-      "error": "fetch failed"
-    },
-    {
-      "stage": "announcement-list",
-      "code": "027165",
-      "error": "fetch failed"
-    }
-  ]
+  "collect_errors": []
 }
