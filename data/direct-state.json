@@ -1817,14 +1817,85 @@
         "combined_share_limit": false,
         "confidence": "high"
       }
+    },
+    "AN202612291833260437": {
+      "parsed_at": "2026-12-29T03:16:12.076Z",
+      "parser_version": 2,
+      "fund_codes": [
+        "022005"
+      ],
+      "patch": {
+        "id": "AN202612291833260437",
+        "title": "广发基金管理有限公司关于旗下部分基金份额暂停申购(含转换转入、定期定额和不定额投资)业务的公告",
+        "publish_date": "2026-12-29",
+        "effective_date": "2027-01-04",
+        "status": "暂停申购",
+        "direct_amount": null,
+        "distribution_amount": null,
+        "direct_specified": false,
+        "distribution_specified": false,
+        "generic_specified": false,
+        "channel_split": false,
+        "channel_ratio": null,
+        "combined_share_limit": false,
+        "confidence": "high"
+      }
+    },
+    "AN202612291833252846": {
+      "parsed_at": "2026-12-29T03:16:12.891Z",
+      "parser_version": 2,
+      "fund_codes": [
+        "023035",
+        "023034"
+      ],
+      "patch": {
+        "id": "AN202612291833252846",
+        "title": "中欧基金管理有限公司关于旗下部分基金2027年非港股通交易日暂停申购、赎回、转换和定期定额投资业务的公告",
+        "publish_date": "2026-12-29",
+        "effective_date": "2026-12-29",
+        "status": "暂停申购",
+        "direct_amount": null,
+        "distribution_amount": null,
+        "direct_specified": false,
+        "distribution_specified": false,
+        "generic_specified": false,
+        "channel_split": false,
+        "channel_ratio": null,
+        "combined_share_limit": false,
+        "confidence": "high"
+      }
+    },
+    "AN202612291833254774": {
+      "parsed_at": "2026-12-29T03:16:14.550Z",
+      "parser_version": 2,
+      "fund_codes": [
+        "027766",
+        "027765"
+      ],
+      "patch": {
+        "id": "AN202612291833254774",
+        "title": "关于嘉实恒生科技交易型开放式指数证券投资基金发起式联接基金(QDII)2026年12月31日暂停申购、赎回及定期定额投资业务的公告",
+        "publish_date": "2026-12-29",
+        "effective_date": "2026-12-31",
+        "status": "暂停申购",
+        "direct_amount": null,
+        "distribution_amount": null,
+        "direct_specified": false,
+        "distribution_specified": false,
+        "generic_specified": false,
+        "channel_split": false,
+        "channel_ratio": null,
+        "combined_share_limit": false,
+        "confidence": "high"
+      }
     }
   },
   "baseline_as_of": "2026-09-24",
-  "updated_at": "2026-12-28T07:31:10.264Z",
+  "updated_at": "2026-12-29T03:16:17.461Z",
   "last_scan": {
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "scanned": 153,
-    "parsed": 0,
+    "parsed": 3,
     "discovered": 0,
     "errors": 0
   },
