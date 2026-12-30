@@ -2,13 +2,13 @@
   "code": "019305",
   "name": "摩根标普500指数",
   "performance": {
-    "one_month": 5.64,
-    "three_months": -5.61,
-    "six_months": -3.23,
-    "one_year": 2.86,
-    "three_years": 40.1,
-    "since_inception": 44.72,
-    "as_of": "2026-12-21",
+    "one_month": 1.39,
+    "three_months": -3.87,
+    "six_months": -0.71,
+    "one_year": 2.55,
+    "three_years": 40.27,
+    "since_inception": 45.8,
+    "as_of": "2026-12-28",
     "scale_billion": 19.88,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0.3,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:39",
-  "fetched_at_ms": 1797995799111,
+  "fetched_at": "2026-12-30 11:17:02",
+  "fetched_at_ms": 1798600622016,
   "sources": {
     "performance": "https://fund.eastmoney.com/019305.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_019305.html"

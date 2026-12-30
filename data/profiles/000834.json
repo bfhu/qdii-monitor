@@ -2,13 +2,13 @@
   "code": "000834",
   "name": "大成纳斯达克100ETF联接",
   "performance": {
-    "one_month": 10.91,
-    "three_months": -9.89,
-    "six_months": -10.89,
-    "one_year": 2.19,
-    "three_years": 44.93,
-    "since_inception": 482.75,
-    "as_of": "2026-12-21",
+    "one_month": 4.07,
+    "three_months": -9.2,
+    "six_months": -7.14,
+    "one_year": 1.11,
+    "three_years": 43.8,
+    "since_inception": 482.38,
+    "as_of": "2026-12-28",
     "scale_billion": 49.58,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:33",
-  "fetched_at_ms": 1797995793793,
+  "fetched_at": "2026-12-30 11:16:55",
+  "fetched_at_ms": 1798600615205,
   "sources": {
     "performance": "https://fund.eastmoney.com/000834.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_000834.html"

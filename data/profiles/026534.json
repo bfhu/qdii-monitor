@@ -2,13 +2,13 @@
   "code": "026534",
   "name": "兴业恒生科技指数",
   "performance": {
-    "one_month": 3.03,
-    "three_months": -16.75,
-    "six_months": -20.49,
-    "one_year": 41.94,
+    "one_month": -3.7,
+    "three_months": -17.48,
+    "six_months": -17.83,
+    "one_year": 38.51,
     "three_years": null,
-    "since_inception": -26.64,
-    "as_of": "2026-12-21",
+    "since_inception": -29.24,
+    "as_of": "2026-12-28",
     "scale_billion": 1.22,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:43",
-  "fetched_at_ms": 1797995803625,
+  "fetched_at": "2026-12-30 11:17:07",
+  "fetched_at_ms": 1798600627047,
   "sources": {
     "performance": "https://fund.eastmoney.com/026534.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_026534.html"

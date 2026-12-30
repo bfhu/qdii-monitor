@@ -2,13 +2,13 @@
   "code": "513000",
   "name": "日经225ETF易方达",
   "performance": {
-    "one_month": 6.66,
-    "three_months": -8.81,
-    "six_months": -16.94,
-    "one_year": 13.67,
-    "three_years": 57.17,
-    "since_inception": 99.5,
-    "as_of": "2026-12-22",
+    "one_month": 1.5,
+    "three_months": -10.27,
+    "six_months": -13.93,
+    "one_year": 11.93,
+    "three_years": 53.07,
+    "since_inception": 97.48,
+    "as_of": "2026-12-29",
     "scale_billion": 24.22,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": null,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:48",
-  "fetched_at_ms": 1797995808292,
+  "fetched_at": "2026-12-30 11:17:10",
+  "fetched_at_ms": 1798600630165,
   "sources": {
     "performance": "https://fund.eastmoney.com/513000.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_513000.html"

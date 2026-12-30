@@ -1888,14 +1888,38 @@
         "combined_share_limit": false,
         "confidence": "high"
       }
+    },
+    "AN202612301833337466": {
+      "parsed_at": "2026-12-30T03:16:21.733Z",
+      "parser_version": 2,
+      "fund_codes": [
+        "019736",
+        "019737"
+      ],
+      "patch": {
+        "id": "AN202612301833337466",
+        "title": "宝盈纳斯达克100指数型发起式证券投资基金(QDII)暂停申购、定期定额投资业务的公告",
+        "publish_date": "2026-12-30",
+        "effective_date": "2026-12-31",
+        "status": "暂停申购",
+        "direct_amount": null,
+        "distribution_amount": null,
+        "direct_specified": false,
+        "distribution_specified": false,
+        "generic_specified": false,
+        "channel_split": false,
+        "channel_ratio": null,
+        "combined_share_limit": false,
+        "confidence": "high"
+      }
     }
   },
   "baseline_as_of": "2026-09-24",
-  "updated_at": "2026-12-29T07:31:19.827Z",
+  "updated_at": "2026-12-30T03:16:28.814Z",
   "last_scan": {
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "scanned": 153,
-    "parsed": 0,
+    "parsed": 1,
     "discovered": 0,
     "errors": 0
   },

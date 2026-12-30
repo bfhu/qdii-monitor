@@ -2,13 +2,13 @@
   "code": "019710",
   "name": "广发道琼斯石油指数",
   "performance": {
-    "one_month": -1.46,
-    "three_months": -7.75,
-    "six_months": 12.84,
-    "one_year": 27.92,
-    "three_years": 20.21,
-    "since_inception": 20.34,
-    "as_of": "2026-12-21",
+    "one_month": -0.14,
+    "three_months": -3.7,
+    "six_months": 13,
+    "one_year": 31.3,
+    "three_years": 23.76,
+    "since_inception": 22.89,
+    "as_of": "2026-12-28",
     "scale_billion": 0.42,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0.4,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:39",
-  "fetched_at_ms": 1797995799805,
+  "fetched_at": "2026-12-30 11:17:02",
+  "fetched_at_ms": 1798600622994,
   "sources": {
     "performance": "https://fund.eastmoney.com/019710.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_019710.html"

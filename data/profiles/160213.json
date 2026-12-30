@@ -2,13 +2,13 @@
   "code": "160213",
   "name": "国泰纳斯达克100指数",
   "performance": {
-    "one_month": 11.23,
-    "three_months": -9.44,
-    "six_months": -9.84,
-    "one_year": 4.35,
-    "three_years": 53.68,
-    "since_inception": 1199.45,
-    "as_of": "2026-12-21",
+    "one_month": 4.45,
+    "three_months": -8.62,
+    "six_months": -5.9,
+    "one_year": 3.42,
+    "three_years": 52.67,
+    "since_inception": 1201.01,
+    "as_of": "2026-12-28",
     "scale_billion": 28.82,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": null,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:46",
-  "fetched_at_ms": 1797995806705,
+  "fetched_at": "2026-12-30 11:17:09",
+  "fetched_at_ms": 1798600629892,
   "sources": {
     "performance": "https://fund.eastmoney.com/160213.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_160213.html"

@@ -2,13 +2,13 @@
   "code": "026207",
   "name": "宝盈恒生科技指数",
   "performance": {
-    "one_month": 0.47,
-    "three_months": -20.01,
-    "six_months": -22.7,
-    "one_year": 41.94,
+    "one_month": -3.8,
+    "three_months": -17.48,
+    "six_months": -20.93,
+    "one_year": 38.51,
     "three_years": null,
-    "since_inception": -35.85,
-    "as_of": "2026-12-22",
+    "since_inception": -36.52,
+    "as_of": "2026-12-29",
     "scale_billion": 2.06,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0.25,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:43",
-  "fetched_at_ms": 1797995803161,
+  "fetched_at": "2026-12-30 11:17:06",
+  "fetched_at_ms": 1798600626933,
   "sources": {
     "performance": "https://fund.eastmoney.com/026207.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_026207.html"

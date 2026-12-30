@@ -2,13 +2,13 @@
   "code": "016055",
   "name": "博时纳斯达克100ETF发起式联接",
   "performance": {
-    "one_month": 10.87,
-    "three_months": -8.32,
-    "six_months": -8.77,
-    "one_year": 5.5,
-    "three_years": 50.82,
-    "since_inception": 99.66,
-    "as_of": "2026-12-21",
+    "one_month": 4.26,
+    "three_months": -7.61,
+    "six_months": -4.95,
+    "one_year": 4.62,
+    "three_years": 49.78,
+    "since_inception": 99.69,
+    "as_of": "2026-12-28",
     "scale_billion": 14.57,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:37",
-  "fetched_at_ms": 1797995797866,
+  "fetched_at": "2026-12-30 11:16:59",
+  "fetched_at_ms": 1798600619766,
   "sources": {
     "performance": "https://fund.eastmoney.com/016055.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_016055.html"

@@ -2,13 +2,13 @@
   "code": "022525",
   "name": "天弘纳斯达克100指数发起",
   "performance": {
-    "one_month": 10.98,
-    "three_months": -8.52,
-    "six_months": -9.14,
-    "one_year": 4.3,
+    "one_month": 4.35,
+    "three_months": -7.8,
+    "six_months": -5.45,
+    "one_year": 3.39,
     "three_years": null,
-    "since_inception": 29.18,
-    "as_of": "2026-12-21",
+    "since_inception": 29.16,
+    "as_of": "2026-12-28",
     "scale_billion": 1.62,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0.2,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:41",
-  "fetched_at_ms": 1797995801376,
+  "fetched_at": "2026-12-30 11:17:05",
+  "fetched_at_ms": 1798600625373,
   "sources": {
     "performance": "https://fund.eastmoney.com/022525.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_022525.html"

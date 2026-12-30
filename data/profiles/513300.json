@@ -2,13 +2,13 @@
   "code": "513300",
   "name": "纳斯达克ETF华夏",
   "performance": {
-    "one_month": 11.97,
-    "three_months": -8.4,
-    "six_months": -9.15,
-    "one_year": 4.5,
-    "three_years": 54.78,
-    "since_inception": 132.74,
-    "as_of": "2026-12-21",
+    "one_month": 4.92,
+    "three_months": -8.26,
+    "six_months": -5.95,
+    "one_year": 3.47,
+    "three_years": 53.95,
+    "since_inception": 132.09,
+    "as_of": "2026-12-28",
     "scale_billion": 139.14,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": null,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:48",
-  "fetched_at_ms": 1797995808787,
+  "fetched_at": "2026-12-30 11:17:10",
+  "fetched_at_ms": 1798600630934,
   "sources": {
     "performance": "https://fund.eastmoney.com/513300.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_513300.html"

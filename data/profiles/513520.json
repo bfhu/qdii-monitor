@@ -2,13 +2,13 @@
   "code": "513520",
   "name": "日经ETF华夏",
   "performance": {
-    "one_month": 6.87,
-    "three_months": -7.92,
-    "six_months": -16.36,
-    "one_year": 13.77,
-    "three_years": 57.66,
-    "since_inception": 99.19,
-    "as_of": "2026-12-22",
+    "one_month": 1.57,
+    "three_months": -10.73,
+    "six_months": -14.43,
+    "one_year": 11.24,
+    "three_years": 53.5,
+    "since_inception": 95.7,
+    "as_of": "2026-12-29",
     "scale_billion": 24.39,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": null,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:49",
-  "fetched_at_ms": 1797995809390,
+  "fetched_at": "2026-12-30 11:17:11",
+  "fetched_at_ms": 1798600631459,
   "sources": {
     "performance": "https://fund.eastmoney.com/513520.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_513520.html"

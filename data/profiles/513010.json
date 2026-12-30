@@ -2,13 +2,13 @@
   "code": "513010",
   "name": "恒生科技ETF易方达",
   "performance": {
-    "one_month": 0.88,
-    "three_months": -20.56,
-    "six_months": -23.21,
-    "one_year": -39.19,
-    "three_years": -5.33,
-    "since_inception": -54.01,
-    "as_of": "2026-12-22",
+    "one_month": -3.64,
+    "three_months": -17.87,
+    "six_months": -21.35,
+    "one_year": -39.22,
+    "three_years": -11.5,
+    "since_inception": -54.51,
+    "as_of": "2026-12-29",
     "scale_billion": 249.43,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": null,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:47",
-  "fetched_at_ms": 1797995807647,
+  "fetched_at": "2026-12-30 11:17:10",
+  "fetched_at_ms": 1798600630292,
   "sources": {
     "performance": "https://fund.eastmoney.com/513010.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_513010.html"

@@ -2,13 +2,13 @@
   "code": "513110",
   "name": "纳指ETF华泰柏瑞",
   "performance": {
-    "one_month": 11.36,
-    "three_months": -9.03,
-    "six_months": -9.78,
-    "one_year": 4.16,
-    "three_years": 54.89,
-    "since_inception": 114.18,
-    "as_of": "2026-12-21",
+    "one_month": 4.43,
+    "three_months": -8.31,
+    "six_months": -5.84,
+    "one_year": 3.21,
+    "three_years": 53.69,
+    "since_inception": 114.13,
+    "as_of": "2026-12-28",
     "scale_billion": 52.06,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": null,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:48",
-  "fetched_at_ms": 1797995808177,
+  "fetched_at": "2026-12-30 11:17:10",
+  "fetched_at_ms": 1798600630985,
   "sources": {
     "performance": "https://fund.eastmoney.com/513110.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_513110.html"

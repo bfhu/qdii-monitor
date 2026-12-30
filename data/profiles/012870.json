@@ -2,13 +2,13 @@
   "code": "012870",
   "name": "易方达纳斯达克100ETF联接",
   "performance": {
-    "one_month": 11.01,
-    "three_months": -8.29,
-    "six_months": -8.81,
-    "one_year": 4.95,
-    "three_years": 51.25,
-    "since_inception": 79.93,
-    "as_of": "2026-12-21",
+    "one_month": 4.33,
+    "three_months": -7.6,
+    "six_months": -5.03,
+    "one_year": 4.08,
+    "three_years": 50.19,
+    "since_inception": 79.94,
+    "as_of": "2026-12-28",
     "scale_billion": 1.65,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0.3,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:35",
-  "fetched_at_ms": 1797995795396,
+  "fetched_at": "2026-12-30 11:16:57",
+  "fetched_at_ms": 1798600617492,
   "sources": {
     "performance": "https://fund.eastmoney.com/012870.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_012870.html"

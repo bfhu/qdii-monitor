@@ -2,13 +2,13 @@
   "code": "021540",
   "name": "华安法国CAC40ETF发起式联接",
   "performance": {
-    "one_month": 1.09,
-    "three_months": -6.22,
-    "six_months": -11.16,
-    "one_year": -12.75,
+    "one_month": 0.56,
+    "three_months": -2.91,
+    "six_months": -7.62,
+    "one_year": -10.58,
     "three_years": null,
-    "since_inception": -2.61,
-    "as_of": "2026-12-21",
+    "since_inception": -0.64,
+    "as_of": "2026-12-28",
     "scale_billion": 0.78,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0.25,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:41",
-  "fetched_at_ms": 1797995801000,
+  "fetched_at": "2026-12-30 11:17:04",
+  "fetched_at_ms": 1798600624474,
   "sources": {
     "performance": "https://fund.eastmoney.com/021540.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_021540.html"

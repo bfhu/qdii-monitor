@@ -2,13 +2,13 @@
   "code": "019737",
   "name": "宝盈纳斯达克100指数发起",
   "performance": {
-    "one_month": 10.87,
-    "three_months": -8.32,
-    "six_months": -9.05,
-    "one_year": 3.86,
+    "one_month": 4.37,
+    "three_months": -7.73,
+    "six_months": -5.29,
+    "one_year": 3,
     "three_years": null,
-    "since_inception": 39.25,
-    "as_of": "2026-12-21",
+    "since_inception": 39.23,
+    "as_of": "2026-12-28",
     "scale_billion": 5.52,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0.25,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:40",
-  "fetched_at_ms": 1797995800041,
+  "fetched_at": "2026-12-30 11:17:03",
+  "fetched_at_ms": 1798600623117,
   "sources": {
     "performance": "https://fund.eastmoney.com/019737.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_019737.html"

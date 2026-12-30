@@ -2,13 +2,13 @@
   "code": "159941",
   "name": "纳指ETF广发",
   "performance": {
-    "one_month": 11.24,
-    "three_months": -9.32,
-    "six_months": -10.19,
-    "one_year": 3.76,
-    "three_years": 53.76,
-    "since_inception": 456.92,
-    "as_of": "2026-12-21",
+    "one_month": 4.35,
+    "three_months": -8.58,
+    "six_months": -6.22,
+    "one_year": 2.72,
+    "three_years": 52.56,
+    "since_inception": 456.8,
+    "as_of": "2026-12-28",
     "scale_billion": 350.53,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": null,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:47",
-  "fetched_at_ms": 1797995807156,
+  "fetched_at": "2026-12-30 11:17:09",
+  "fetched_at_ms": 1798600629609,
   "sources": {
     "performance": "https://fund.eastmoney.com/159941.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_159941.html"

@@ -2,13 +2,13 @@
   "code": "513400",
   "name": "道琼斯ETF鹏华",
   "performance": {
-    "one_month": 3.47,
-    "three_months": -4.73,
-    "six_months": -4.53,
-    "one_year": -0.92,
+    "one_month": -0.56,
+    "three_months": -2.34,
+    "six_months": -3.94,
+    "one_year": -0.57,
     "three_years": null,
-    "since_inception": 21.79,
-    "as_of": "2026-12-21",
+    "since_inception": 23.31,
+    "as_of": "2026-12-28",
     "scale_billion": 38.85,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": null,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:49",
-  "fetched_at_ms": 1797995809231,
+  "fetched_at": "2026-12-30 11:17:11",
+  "fetched_at_ms": 1798600631278,
   "sources": {
     "performance": "https://fund.eastmoney.com/513400.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_513400.html"

@@ -2,13 +2,13 @@
   "code": "513380",
   "name": "恒生科技ETF广发",
   "performance": {
-    "one_month": 1,
-    "three_months": -20.59,
-    "six_months": -23.54,
-    "one_year": -39.72,
-    "three_years": -7.42,
-    "since_inception": -19.38,
-    "as_of": "2026-12-22",
+    "one_month": -3.56,
+    "three_months": -17.95,
+    "six_months": -21.7,
+    "one_year": -39.75,
+    "three_years": -13.39,
+    "since_inception": -20.28,
+    "as_of": "2026-12-29",
     "scale_billion": 88.62,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": null,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:49",
-  "fetched_at_ms": 1797995809189,
+  "fetched_at": "2026-12-30 11:17:11",
+  "fetched_at_ms": 1798600631274,
   "sources": {
     "performance": "https://fund.eastmoney.com/513380.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_513380.html"

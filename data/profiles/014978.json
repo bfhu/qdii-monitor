@@ -2,13 +2,13 @@
   "code": "014978",
   "name": "华安纳斯达克100ETF联接",
   "performance": {
-    "one_month": 11.44,
-    "three_months": -9.04,
-    "six_months": -10.34,
-    "one_year": 3.63,
-    "three_years": 46.68,
-    "since_inception": 89.65,
-    "as_of": "2026-12-21",
+    "one_month": 4.54,
+    "three_months": -8.31,
+    "six_months": -6.39,
+    "one_year": 2.74,
+    "three_years": 45.65,
+    "since_inception": 89.68,
+    "as_of": "2026-12-28",
     "scale_billion": 15.14,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0.2,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:36",
-  "fetched_at_ms": 1797995796338,
+  "fetched_at": "2026-12-30 11:16:58",
+  "fetched_at_ms": 1798600618624,
   "sources": {
     "performance": "https://fund.eastmoney.com/014978.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_014978.html"

@@ -2,13 +2,13 @@
   "code": "008706",
   "name": "建信富时100指数",
   "performance": {
-    "one_month": 1.56,
-    "three_months": -4.21,
-    "six_months": -1.19,
-    "one_year": 0.47,
-    "three_years": 36.49,
-    "since_inception": 55.35,
-    "as_of": "2026-12-21",
+    "one_month": 2.28,
+    "three_months": -1.52,
+    "six_months": 0.27,
+    "one_year": 1.42,
+    "three_years": 38.01,
+    "since_inception": 57.53,
+    "as_of": "2026-12-24",
     "scale_billion": 5.01,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0.4,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:34",
-  "fetched_at_ms": 1797995794905,
+  "fetched_at": "2026-12-30 11:16:55",
+  "fetched_at_ms": 1798600615807,
   "sources": {
     "performance": "https://fund.eastmoney.com/008706.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_008706.html"

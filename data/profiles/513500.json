@@ -2,13 +2,13 @@
   "code": "513500",
   "name": "标普500ETF博时",
   "performance": {
-    "one_month": 6.28,
-    "three_months": -5.97,
-    "six_months": -3.59,
-    "one_year": 2.25,
-    "three_years": 46.56,
-    "since_inception": 366.3,
-    "as_of": "2026-12-21",
+    "one_month": 1.58,
+    "three_months": -4.06,
+    "six_months": -0.86,
+    "one_year": 1.97,
+    "three_years": 46.74,
+    "since_inception": 370.2,
+    "as_of": "2026-12-28",
     "scale_billion": 251.81,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": null,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:16:49",
-  "fetched_at_ms": 1797995809097,
+  "fetched_at": "2026-12-30 11:17:11",
+  "fetched_at_ms": 1798600631317,
   "sources": {
     "performance": "https://fund.eastmoney.com/513500.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_513500.html"
