@@ -2,13 +2,13 @@
   "code": "024167",
   "name": "西部利得恒生科技指数",
   "performance": {
-    "one_month": 0.95,
-    "three_months": -19.07,
-    "six_months": -21.7,
-    "one_year": -37.16,
+    "one_month": -3.25,
+    "three_months": -16.55,
+    "six_months": -19.95,
+    "one_year": -37.18,
     "three_years": null,
-    "since_inception": -40.23,
-    "as_of": "2026-12-22",
+    "since_inception": -40.84,
+    "as_of": "2026-12-29",
     "scale_billion": 0.93,
     "scale_as_of": "2026-09-30"
   },
@@ -21,8 +21,8 @@
   "sales_service_fee": 0.25,
   "fund_type": "指数型-海外股票",
   "purchase_fee": null,
-  "fetched_at": "2026-12-23 11:17:15",
-  "fetched_at_ms": 1797995835060,
+  "fetched_at": "2026-12-30 15:31:48",
+  "fetched_at_ms": 1798615908957,
   "sources": {
     "performance": "https://fund.eastmoney.com/024167.html",
     "overview": "https://fundf10.eastmoney.com/jbgk_024167.html"

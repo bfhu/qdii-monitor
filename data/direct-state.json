@@ -1912,10 +1912,36 @@
         "combined_share_limit": false,
         "confidence": "high"
       }
+    },
+    "AN202612301833378582": {
+      "parsed_at": "2026-12-30T07:31:20.147Z",
+      "parser_version": 2,
+      "fund_codes": [
+        "016453",
+        "016452",
+        "021000",
+        "032025"
+      ],
+      "patch": {
+        "id": "AN202612301833378582",
+        "title": "关于调整南方纳斯达克100指数发起式证券投资基金(QDII)申购、定投及转换转入业务金额限制的公告",
+        "publish_date": "2026-12-30",
+        "effective_date": "2026-12-31",
+        "status": "限大额",
+        "direct_amount": 2,
+        "distribution_amount": 2,
+        "direct_specified": true,
+        "distribution_specified": true,
+        "generic_specified": true,
+        "channel_split": false,
+        "channel_ratio": null,
+        "combined_share_limit": false,
+        "confidence": "high"
+      }
     }
   },
   "baseline_as_of": "2026-09-24",
-  "updated_at": "2026-12-30T03:16:28.814Z",
+  "updated_at": "2026-12-30T07:31:28.334Z",
   "last_scan": {
     "as_of": "2026-12-30",
     "scanned": 153,
