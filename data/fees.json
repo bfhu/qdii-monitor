@@ -1,0 +1,641 @@
+{
+  "160213": {
+    "management": 0.8,
+    "custody": 0.2,
+    "service": null,
+    "serviceTiers": [],
+    "purchase": 1.5,
+    "discount": 0.15,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天，小于365天",
+        "rate": 0.5
+      },
+      {
+        "period": "大于等于365天，小于730天",
+        "rate": 0.25
+      },
+      {
+        "period": "大于等于730天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "270042": {
+    "management": 0.8,
+    "custody": 0.2,
+    "service": 0,
+    "purchase": 1.3,
+    "discount": 0.13,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天，小于1年",
+        "rate": 0.5
+      },
+      {
+        "period": "大于等于1年，小于2年",
+        "rate": 0.3
+      },
+      {
+        "period": "大于等于2年",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "539001": {
+    "management": 0.8,
+    "custody": 0.2,
+    "service": 0,
+    "purchase": 1.2,
+    "discount": 0.12,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天，小于30天",
+        "rate": 0.5
+      },
+      {
+        "period": "大于等于30天，小于90天",
+        "rate": 0.3
+      },
+      {
+        "period": "大于等于90天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "008971": {
+    "management": 0.8,
+    "custody": 0.2,
+    "service": 0.3,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "006479": {
+    "management": 0.8,
+    "custody": 0.2,
+    "service": 0.2,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "000834": {
+    "management": 0.8,
+    "custody": 0.2,
+    "service": 0,
+    "purchase": 1.2,
+    "discount": 0.12,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天，小于1年",
+        "rate": 0.5
+      },
+      {
+        "period": "大于等于1年，小于2年",
+        "rate": 0.25
+      },
+      {
+        "period": "大于等于2年",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "012752": {
+    "management": 0.8,
+    "custody": 0.2,
+    "service": 0.3,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "016452": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0,
+    "purchase": 1.2,
+    "discount": 0.12,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "016453": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0.1,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "019172": {
+    "management": 0.5,
+    "custody": 0.1,
+    "service": 0,
+    "purchase": 1.2,
+    "discount": 0.12,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "019173": {
+    "management": 0.5,
+    "custody": 0.1,
+    "service": 0.3,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "019441": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0,
+    "purchase": 1,
+    "discount": 0.1,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天，小于30天",
+        "rate": 0.1
+      },
+      {
+        "period": "大于等于30天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "019442": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0.2,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "019524": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0,
+    "purchase": 1.2,
+    "discount": 0.12,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天，小于30天",
+        "rate": 0.1
+      },
+      {
+        "period": "大于等于30天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "019525": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0.25,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "019547": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0,
+    "purchase": 1.2,
+    "discount": 0.12,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "019548": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0.4,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "021000": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0.01,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "022525": {
+    "management": 0.5,
+    "custody": 0.1,
+    "service": 0.2,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天，小于30天",
+        "rate": 1
+      },
+      {
+        "period": "大于等于30天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "022664": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0.1,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "023422": {
+    "management": 0.8,
+    "custody": 0.2,
+    "service": 0.3,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天，小于30天",
+        "rate": 1
+      },
+      {
+        "period": "大于等于30天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "032025": {
+    "management": 0.3,
+    "custody": 0.15,
+    "service": 0,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "008401": {
+    "management": 1,
+    "custody": 0.2,
+    "service": 0.3,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "017641": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0,
+    "purchase": 1.2,
+    "discount": 0.12,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天，小于365天",
+        "rate": 0.5
+      },
+      {
+        "period": "大于等于365天，小于730天",
+        "rate": 0.25
+      },
+      {
+        "period": "大于等于730天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "022523": {
+    "management": 0.6,
+    "custody": 0.2,
+    "service": 0.25,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天，小于30天",
+        "rate": 1
+      },
+      {
+        "period": "大于等于30天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "019305": {
+    "management": 0.5,
+    "custody": 0.15,
+    "service": 0.3,
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "096001": {
+    "management": 1,
+    "custody": 0.2,
+    "service": 0,
+    "purchase": 1.5,
+    "discount": 0.15,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天，小于1年",
+        "rate": 0.5
+      },
+      {
+        "period": "大于等于1年，小于2年",
+        "rate": 0.25
+      },
+      {
+        "period": "大于等于2年",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "032048": {
+    "management": 0.3,
+    "custody": 0.15,
+    "service": 0.2,
+    "serviceTiers": [
+      {
+        "period": "小于等于365天",
+        "rate": 0.2
+      },
+      {
+        "period": "大于365天",
+        "rate": 0
+      }
+    ],
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "031256": {
+    "management": 0.3,
+    "custody": 0.15,
+    "service": 0.2,
+    "serviceTiers": [
+      {
+        "period": "小于等于365天",
+        "rate": 0.2
+      },
+      {
+        "period": "大于365天",
+        "rate": 0
+      }
+    ],
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "031065": {
+    "management": 0.48,
+    "custody": 0.2,
+    "service": 0.2,
+    "serviceTiers": [
+      {
+        "period": "小于等于365天",
+        "rate": 0.2
+      },
+      {
+        "period": "大于365天",
+        "rate": 0
+      }
+    ],
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  }
+}
