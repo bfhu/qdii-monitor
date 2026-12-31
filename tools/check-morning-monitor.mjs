@@ -53,6 +53,15 @@ assert.match(text, /警告：1 只基金页面/);
 assert.match(text, /警告：1 只基金费率/);
 assert.doesNotMatch(text, /999|日历/);
 assert.doesNotMatch(text.replace(/QDII|APP|T 类|F\d/g, ''), /[A-Za-z]/, 'report must be Chinese only');
+const order = buildReport({
+  prev: null,
+  snapshot: snap([
+    fund('100001', { purchasable: false, direct_limit_amount: 900 }), fund('100002', { limit_amount: 5 }), fund('100003', { limit_amount: 50 }),
+    fund('100004', { limit_amount: 5, direct_limit_amount: 200 }), fund('100005', { status: '开放申购', limit_amount: null }),
+  ]),
+  diff: { changes: [], added: [], removed: [] }, calendar: { source: 'szse' },
+}).match(/(?<=^\| )\d{6}/gm);
+assert.deepEqual(order, ['100005', '100003', '100004', '100002', '100001']);
 assert.equal(shortPeriod('大于等于1年，小于2年'), '1年-2年');
 assert.deepEqual(splitClass('建信纳斯达克100指数(QDII)C人民币'), ['建信纳斯达克100指数(QDII)', 'C']);
 assert.deepEqual(splitClass('摩根标普500指数(QDII)人民币A'), ['摩根标普500指数(QDII)', 'A']);

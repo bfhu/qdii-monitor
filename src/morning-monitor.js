@@ -149,6 +149,13 @@ export function feeCells(fee) {
 export const buyableCodes = (snapshot) =>
   buildDailyPurchaseSummary(snapshot).sections.flatMap((s) => s.funds.map((f) => f.code));
 
+/** Sort value of a limit: open without a stated limit first, closed last. */
+const limitRank = (text, amount) => (text === '关闭' ? -1 : amount ?? Number.MAX_VALUE);
+
+/** Agent limit, high to low; ties by direct limit, then by code. */
+const byAgentLimit = (a, b) =>
+  b.agentRank - a.agentRank || b.directRank - a.directRank || a.f.code.localeCompare(b.f.code);
+
 export function buildReport({ prev, snapshot, diff, calendar, failed = [], otherErrors = 0, fees = {}, feeFailed = [] }) {
   const summary = buildDailyPurchaseSummary(snapshot);
   const byCode = new Map(snapshot.funds.map((f) => [f.code, f]));
@@ -184,13 +191,11 @@ export function buildReport({ prev, snapshot, diff, calendar, failed = [], other
           f,
           agent: cell(f, 'agent', x.distributionText),
           direct: cell(f, 'direct', x.directText),
-          best: Math.max(
-            x.distributionText === '关闭' ? 0 : f.limit_amount ?? 0,
-            x.directText === '关闭' ? 0 : f.direct_limit_amount ?? 0
-          ),
+          agentRank: limitRank(x.distributionText, f.limit_amount),
+          directRank: limitRank(x.directText, f.direct_limit_amount),
         };
       })
-      .sort((a, b) => b.best - a.best || a.f.code.localeCompare(b.f.code));
+      .sort(byAgentLimit);
     lines.push('', `【${TARGETS[s.key]}】可申购 ${rows.length} 只`);
     lines.push('', mdRow(HEADER), mdRow(HEADER.map(() => '---')));
     for (const r of rows) {
