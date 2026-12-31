@@ -2,7 +2,7 @@
 /** Offline checks for src/morning-monitor.js. */
 import assert from 'node:assert/strict';
 import { parseFeePage, collectFees } from '../src/fund-fees.js';
-import { buildReport, carryOverFailed, checkTradingDay, findChanges } from '../src/morning-monitor.js';
+import { buildReport, feeCells, carryOverFailed, checkTradingDay, findChanges } from '../src/morning-monitor.js';
 
 const reply = (rows) => async () => ({ json: async () => ({ data: rows }) });
 const down = async () => { throw new Error('reset'); };
@@ -35,11 +35,13 @@ const page = (purchase, redeem) => `<h4>运作费用</h4><td>管理费率</td><t
 <h4>认购费率</h4><th>适用金额</th><th>费率</th><td>小于100万元</td><td>1.10%</td>
 <h4>申购费率</h4><th>适用金额</th>${purchase}<b>友情提示：</b><h4>赎回费率</h4><th>适用期限</th><th>赎回费率</th>${redeem}<p>友情提示：</p>`;
 const feeA = parseFeePage(page('<th>原费率</th><th>天天基金优惠费率</th><td>小于100万元</td><td>1.30%</td><td>&nbsp;</td><td>0.13%</td><td>大于等于100万元</td><td>0.70%</td>', '<td>小于7天</td><td>1.50%</td><td>大于等于7天</td><td>0.00%</td>'));
-assert.deepEqual(feeA, { management: 0.8, custody: 0.2, service: 0, purchase: 1.3, discount: 0.13, redemption: [{ period: '小于7天', rate: 1.5 }, { period: '大于等于7天', rate: 0 }] });
+assert.deepEqual(feeA, { management: 0.8, custody: 0.2, service: 0, serviceTiers: [], purchase: 1.3, discount: 0.13, redemption: [{ period: '小于7天', rate: 1.5 }, { period: '大于等于7天', rate: 0 }] });
 const feeC = parseFeePage(page('<th>费率</th><td>---</td><td>0.00%</td>', ''));
 assert.equal(feeC.purchase, 0);
 assert.equal(feeC.discount, null);
 assert.equal(parseFeePage('<html></html>'), null);
+const feeT = parseFeePage('<h4>运作费用</h4><td>管理费率</td><td>0.30%（每年）</td><td>托管费率</td><td>0.15%（每年）</td><th>适用期限</th><th>销售服务费率</th><td>小于等于365天</td><td>0.20%</td><td>大于365天</td><td>0.00%</td>');
+assert.deepEqual(feeCells(feeT).slice(2, 4), ['小于等于365天0.20%；大于365天0.00%', '0.65%']);
 assert.deepEqual(await collectFees(['9'], { cacheFile: '/nonexistent/fees.json', saveFile: null, fetchImpl: down }), { fees: {}, failed: ['9'] });
 
 const text = buildReport({ prev, snapshot: curr, diff, calendar: { source: 'szse' }, failed: ['1'], fees: { 3: feeA }, feeFailed: ['5'] });

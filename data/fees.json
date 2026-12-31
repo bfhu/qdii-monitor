@@ -3,6 +3,7 @@
     "management": 0.8,
     "custody": 0.2,
     "service": null,
+    "serviceTiers": [],
     "purchase": 1.5,
     "discount": 0.15,
     "redemption": [
@@ -425,60 +426,6 @@
     ],
     "fetched": "2026-12-31"
   },
-  "031065": {
-    "management": 0.48,
-    "custody": 0.2,
-    "service": null,
-    "purchase": 0,
-    "discount": null,
-    "redemption": [
-      {
-        "period": "小于7天",
-        "rate": 1.5
-      },
-      {
-        "period": "大于等于7天",
-        "rate": 0
-      }
-    ],
-    "fetched": "2026-12-31"
-  },
-  "031256": {
-    "management": 0.3,
-    "custody": 0.15,
-    "service": null,
-    "purchase": 0,
-    "discount": null,
-    "redemption": [
-      {
-        "period": "小于7天",
-        "rate": 1.5
-      },
-      {
-        "period": "大于等于7天",
-        "rate": 0
-      }
-    ],
-    "fetched": "2026-12-31"
-  },
-  "032048": {
-    "management": 0.3,
-    "custody": 0.15,
-    "service": null,
-    "purchase": 0,
-    "discount": null,
-    "redemption": [
-      {
-        "period": "小于7天",
-        "rate": 1.5
-      },
-      {
-        "period": "大于等于7天",
-        "rate": 0
-      }
-    ],
-    "fetched": "2026-12-31"
-  },
   "032025": {
     "management": 0.3,
     "custody": 0.15,
@@ -602,6 +549,90 @@
       },
       {
         "period": "大于等于2年",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "032048": {
+    "management": 0.3,
+    "custody": 0.15,
+    "service": 0.2,
+    "serviceTiers": [
+      {
+        "period": "小于等于365天",
+        "rate": 0.2
+      },
+      {
+        "period": "大于365天",
+        "rate": 0
+      }
+    ],
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "031256": {
+    "management": 0.3,
+    "custody": 0.15,
+    "service": 0.2,
+    "serviceTiers": [
+      {
+        "period": "小于等于365天",
+        "rate": 0.2
+      },
+      {
+        "period": "大于365天",
+        "rate": 0
+      }
+    ],
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
+        "rate": 0
+      }
+    ],
+    "fetched": "2026-12-31"
+  },
+  "031065": {
+    "management": 0.48,
+    "custody": 0.2,
+    "service": 0.2,
+    "serviceTiers": [
+      {
+        "period": "小于等于365天",
+        "rate": 0.2
+      },
+      {
+        "period": "大于365天",
+        "rate": 0
+      }
+    ],
+    "purchase": 0,
+    "discount": null,
+    "redemption": [
+      {
+        "period": "小于7天",
+        "rate": 1.5
+      },
+      {
+        "period": "大于等于7天",
         "rate": 0
       }
     ],

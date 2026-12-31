@@ -117,8 +117,10 @@ export function feeCells(fee) {
   if (!fee) return Array(6).fill('暂无');
   const total = fee.management + fee.custody + (fee.service ?? 0);
   const purchase = fee.discount === null ? rate(fee.purchase) : `${rate(fee.purchase)}（天天基金优惠${rate(fee.discount)}）`;
-  const redemption = fee.redemption.map((x) => `${x.period}${rate(x.rate)}`).join('；') || '未标明';
-  return [rate(fee.management), rate(fee.custody), rate(fee.service), rate(total), purchase, redemption];
+  const tiers = (list) => list.map((x) => `${x.period}${rate(x.rate)}`).join('；');
+  const redemption = tiers(fee.redemption) || '未标明';
+  const service = fee.serviceTiers?.length ? tiers(fee.serviceTiers) : rate(fee.service);
+  return [rate(fee.management), rate(fee.custody), service, rate(total), purchase, redemption];
 }
 
 /** Codes listed in the report, i.e. buyable in at least one channel. */
@@ -178,7 +180,7 @@ export function buildReport({ prev, snapshot, diff, calendar, failed = [], other
   lines.push(
     '',
     '* 该基金各类份额合并计算每日限额',
-    '年费合计 = 管理费 + 托管费 + 销售服务费，每日从基金净值中扣除，不需要另外支付；未标明的项目按 0 计算。',
+    '年费合计 = 管理费 + 托管费 + 销售服务费，每日从基金净值中扣除，不需要另外支付；销售服务费按持有时间分档时，按第一档计算；未标明的项目按 0 计算。',
     '申购费为最低金额档的费率，赎回费为天天基金公布的费率；直销渠道的实际费率可能不同，以基金公司为准。'
   );
   if (failed.length) lines.push(`警告：${failed.length} 只基金页面抓取失败，沿用旧数据：${failed.join('、')}`);

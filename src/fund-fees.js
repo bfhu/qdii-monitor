@@ -31,6 +31,20 @@ export function parseFeePage(html) {
   const custody = yearly('托管费率');
   if (management === null || custody === null) return null;
 
+  // Some share classes (e.g. T) charge the service fee by holding time:
+  // "销售服务费率 | 小于等于365天 | 0.20% | 大于365天 | 0.00%". `service` is then the first-year rate.
+  let service = yearly('销售服务费率');
+  const serviceTiers = [];
+  if (service === null) {
+    const s = t.indexOf('销售服务费率', start);
+    if (s >= 0) {
+      for (let i = s + 1; /天|年|月/.test(t[i] || '') && PCT.test(t[i + 1] || ''); i += 2) {
+        serviceTiers.push({ period: t[i], rate: pct(t[i + 1]) });
+      }
+    }
+    if (serviceTiers.length) service = serviceTiers[0].rate;
+  }
+
   // Purchase fee: only the first (smallest amount) tier matters under these daily limits.
   // Rows are "小于100万元 | 1.30% | 0.13%" (original, discount) or "--- | 0.00%".
   let purchase = null;
@@ -48,7 +62,7 @@ export function parseFeePage(html) {
   if (r >= 0) {
     for (let i = r + 3; PCT.test(t[i + 1] || ''); i += 2) redemption.push({ period: t[i], rate: pct(t[i + 1]) });
   }
-  return { management, custody, service: yearly('销售服务费率'), purchase, discount, redemption };
+  return { management, custody, service, serviceTiers, purchase, discount, redemption };
 }
 
 const ageDays = (from, to) => (Date.parse(to) - Date.parse(from)) / 86400000;
