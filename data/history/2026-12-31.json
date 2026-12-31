@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 11:16:32",
+  "generated_at": "2026-12-31 12:58:29",
   "as_of": "2026-12-31",
   "sources": {
     "direct": {
@@ -4684,7 +4684,7 @@
       "channel_note": null,
       "limit_group": null,
       "on_exchange": false,
-      "tracking_error": 4.22,
+      "tracking_error": null,
       "track_target": "法兰克福DAX指数",
       "performance": {
         "one_month": null,
