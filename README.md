@@ -103,6 +103,21 @@ schtasks /create /tn "QDII监控" /tr "D:\path\to\qdii-monitor\tools\collect.bat
 
 或直接用内置调度器常驻：`node src/scheduler.js`。
 
+## Morning monitor (scheduled task)
+
+`src/morning-monitor.js` is one run per China trading day, made for a scheduled task. No `npm install` is needed.
+
+```bash
+node src/morning-monitor.js            # check calendar, collect, report, save to data/
+node src/morning-monitor.js --no-save  # report only
+node src/morning-monitor.js --force    # run on a non-trading day too
+node tools/check-morning-monitor.mjs   # offline checks
+```
+
+- Trading days come from the Shenzhen Stock Exchange calendar, so public holidays are skipped. If the calendar is not reachable, it uses Mon-Fri and prints a warning.
+- The report covers Nasdaq-100 and S&P 500 funds: what changed since the last saved snapshot, and what you can buy now.
+- If a fund page fails, the old value is kept. If more than 20% fail, the run stops and saves nothing.
+
 ## GitHub Actions + GitHub Pages 部署
 
 仓库内已包含 `.github/workflows/pages.yml`，由 `cloudflare-trigger/` 中的 Cloudflare Cron Worker 触发。每天北京时间 11:15 自动采集并固定推送纳指100、标普500可申购基金及代销/直销额度；工作日 15:30 再采集一次，有额度变化时即时通知。每次运行都会生成静态站点并部署到 GitHub Pages；也可在 Actions 页面手动运行。
