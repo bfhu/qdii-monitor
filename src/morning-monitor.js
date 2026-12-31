@@ -71,6 +71,10 @@ export function carryOverFailed(prev, snapshot, failedCodes) {
   };
 }
 
+/** T share classes are left out of the report at the user's request. data/ still keeps them. */
+export const isTClass = (name) => /T(?:类|人民币|\(人民币\)|（人民币）)?$/.test(String(name || '').trim());
+const withoutTClass = (snap) => snap && { ...snap, funds: snap.funds.filter((f) => !isTClass(f.name)) };
+
 const watched = (snap) => ({
   funds: (snap?.funds || []).filter((f) => TARGETS[f.index_key] && !f.on_exchange),
 });
@@ -180,6 +184,7 @@ export function buildReport({ prev, snapshot, diff, calendar, failed = [], other
   lines.push(
     '',
     '* 该基金各类份额合并计算每日限额',
+    '本日报不包含 T 类份额。',
     '年费合计 = 管理费 + 托管费 + 销售服务费，每日从基金净值中扣除，不需要另外支付；销售服务费按持有时间分档时，按第一档计算；未标明的项目按 0 计算。',
     '申购费为最低金额档的费率，赎回费为天天基金公布的费率；直销渠道的实际费率可能不同，以基金公司为准。'
   );
@@ -227,14 +232,15 @@ async function main() {
     }
 
     const snapshot = carryOverFailed(prev, raw, failed);
-    const diff = prev ? findChanges(prev, snapshot) : { changes: [], added: [], removed: [] };
+    const shown = withoutTClass(snapshot);
+    const diff = prev ? findChanges(withoutTClass(prev), shown) : { changes: [], added: [], removed: [] };
     const otherErrors = raw.collect_errors.length - failed.length;
     const feeFile = path.join(dataDir, 'fees.json');
-    const { fees, failed: feeFailed } = await collectFees(buyableCodes(snapshot), {
+    const { fees, failed: feeFailed } = await collectFees(buyableCodes(shown), {
       cacheFile: feeFile,
       saveFile: save ? feeFile : null,
     });
-    const report = buildReport({ prev, snapshot, diff, calendar, failed, otherErrors, fees, feeFailed });
+    const report = buildReport({ prev, snapshot: shown, diff, calendar, failed, otherErrors, fees, feeFailed });
 
     if (save) {
       writeJson(path.join(dataDir, 'latest.json'), snapshot);

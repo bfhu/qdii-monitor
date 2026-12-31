@@ -2,7 +2,7 @@
 /** Offline checks for src/morning-monitor.js. */
 import assert from 'node:assert/strict';
 import { parseFeePage, collectFees } from '../src/fund-fees.js';
-import { buildReport, feeCells, carryOverFailed, checkTradingDay, findChanges } from '../src/morning-monitor.js';
+import { buildReport, feeCells, isTClass, carryOverFailed, checkTradingDay, findChanges } from '../src/morning-monitor.js';
 
 const reply = (rows) => async () => ({ json: async () => ({ data: rows }) });
 const down = async () => { throw new Error('reset'); };
@@ -52,5 +52,7 @@ assert.match(text, /2 \| F2 .*暂无/);
 assert.match(text, /警告：1 只基金页面/);
 assert.match(text, /警告：1 只基金费率/);
 assert.doesNotMatch(text, /999|日历/);
-assert.doesNotMatch(text.replace(/QDII|APP|F\d/g, ''), /[A-Za-z]/, 'report must be Chinese only');
+assert.doesNotMatch(text.replace(/QDII|APP|T 类|F\d/g, ''), /[A-Za-z]/, 'report must be Chinese only');
+assert.ok(isTClass('建信纳斯达克100指数(QDII)T人民币') && isTClass('南方纳斯达克100指数发起(QDII)T'));
+assert.ok(!isTClass('广发纳斯达克100ETF联接人民币(QDII)A') && !isTClass('国泰纳斯达克100指数'));
 console.log('morning-monitor checks passed');
