@@ -2,7 +2,7 @@
 /** Offline checks for src/morning-monitor.js. */
 import assert from 'node:assert/strict';
 import { parseFeePage, collectFees } from '../src/fund-fees.js';
-import { buildReport, feeCells, isTClass, carryOverFailed, checkTradingDay, findChanges } from '../src/morning-monitor.js';
+import { buildReport, feeCells, isTClass, shortPeriod, splitClass, carryOverFailed, checkTradingDay, findChanges } from '../src/morning-monitor.js';
 
 const reply = (rows) => async () => ({ json: async () => ({ data: rows }) });
 const down = async () => { throw new Error('reset'); };
@@ -41,18 +41,23 @@ assert.equal(feeC.purchase, 0);
 assert.equal(feeC.discount, null);
 assert.equal(parseFeePage('<html></html>'), null);
 const feeT = parseFeePage('<h4>运作费用</h4><td>管理费率</td><td>0.30%（每年）</td><td>托管费率</td><td>0.15%（每年）</td><th>适用期限</th><th>销售服务费率</th><td>小于等于365天</td><td>0.20%</td><td>大于365天</td><td>0.00%</td>');
-assert.deepEqual(feeCells(feeT).slice(2, 4), ['小于等于365天0.20%；大于365天0.00%', '0.65%']);
+assert.deepEqual(feeCells(feeT).slice(2, 4), ['≤365天：0.20%；>365天：0.00%', '0.65%']);
 assert.deepEqual(await collectFees(['9'], { cacheFile: '/nonexistent/fees.json', saveFile: null, fetchImpl: down }), { fees: {}, failed: ['9'] });
 
 const text = buildReport({ prev, snapshot: curr, diff, calendar: { source: 'szse' }, failed: ['1'], fees: { 3: feeA }, feeFailed: ['5'] });
 assert.match(text, /\[一般\] 2 F2：代销限额 10元 → 50元/);
 assert.match(text, /\[重要\] 3 F3：代销购买入口 开放 → 关闭/);
-assert.match(text, /3 \| F3 \| 关闭 \| 100元 \| 0\.80% \| 0\.20% \| 0\.00% \| 1\.00% \| 1\.30%（天天基金优惠0\.13%） \| 小于7天1\.50%；大于等于7天0\.00%/);
+assert.match(text, /3 \| F3 \| - \| 关闭 \| 100元 \| 0\.80% \| 0\.20% \| 0\.00% \| 1\.00% \| 1\.30%（优惠0\.13%） \| <7天：1\.50%；≥7天：0\.00%/);
 assert.match(text, /2 \| F2 .*暂无/);
 assert.match(text, /警告：1 只基金页面/);
 assert.match(text, /警告：1 只基金费率/);
 assert.doesNotMatch(text, /999|日历/);
 assert.doesNotMatch(text.replace(/QDII|APP|T 类|F\d/g, ''), /[A-Za-z]/, 'report must be Chinese only');
+assert.equal(shortPeriod('大于等于1年，小于2年'), '1年-2年');
+assert.deepEqual(splitClass('建信纳斯达克100指数(QDII)C人民币'), ['建信纳斯达克100指数(QDII)', 'C']);
+assert.deepEqual(splitClass('摩根标普500指数(QDII)人民币A'), ['摩根标普500指数(QDII)', 'A']);
+assert.deepEqual(splitClass('广发纳斯达克100ETF联接人民币(QDII)C'), ['广发纳斯达克100ETF联接人民币(QDII)', 'C']);
+assert.deepEqual(splitClass('国泰纳斯达克100指数'), ['国泰纳斯达克100指数', '-']);
 assert.ok(isTClass('建信纳斯达克100指数(QDII)T人民币') && isTClass('南方纳斯达克100指数发起(QDII)T'));
 assert.ok(!isTClass('广发纳斯达克100ETF联接人民币(QDII)A') && !isTClass('国泰纳斯达克100指数'));
 console.log('morning-monitor checks passed');
