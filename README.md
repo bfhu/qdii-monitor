@@ -116,6 +116,7 @@ node tools/check-morning-monitor.mjs   # offline checks
 
 - Trading days come from the Shenzhen Stock Exchange calendar, so public holidays are skipped. If the calendar is not reachable, it uses Mon-Fri and prints a warning.
 - The report covers Nasdaq-100 and S&P 500 funds: what changed since the last saved snapshot, and what you can buy now.
+- The report is in Chinese. It also shows fees for each fund (`src/fund-fees.js`, cached for 7 days in `data/fees.json`).
 - If a fund page fails, the old value is kept. If more than 20% fail, the run stops and saves nothing.
 
 ## GitHub Actions + GitHub Pages 部署

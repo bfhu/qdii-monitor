@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Offline checks for src/morning-monitor.js. */
 import assert from 'node:assert/strict';
+import { parseFeePage, collectFees } from '../src/fund-fees.js';
 import { buildReport, carryOverFailed, checkTradingDay, findChanges } from '../src/morning-monitor.js';
 
 const reply = (rows) => async () => ({ json: async () => ({ data: rows }) });
@@ -30,10 +31,24 @@ const diff = findChanges(prev, curr);
 assert.deepEqual(diff.changes.map((c) => c.code), ['3', '2']);
 assert.deepEqual(diff.added.map((a) => a.code), ['5']);
 
-const text = buildReport({ prev, snapshot: curr, diff, calendar: { source: 'szse' }, failed: ['1'] });
-assert.match(text, /\[medium\] 2 F2: agent limit ¥10 -> ¥50/);
-assert.match(text, /\[high\] 3 F3: agent buying open -> closed/);
-assert.match(text, /3 \| F3 \| closed \| ¥100/);
-assert.match(text, /WARNING: 1 fund pages failed/);
-assert.doesNotMatch(text, /999|calendar/);
+const page = (purchase, redeem) => `<h4>运作费用</h4><td>管理费率</td><td>0.80%（每年）</td><td>托管费率</td><td>0.20%（每年）</td><td>销售服务费率</td><td>0.00%（每年）</td>
+<h4>认购费率</h4><th>适用金额</th><th>费率</th><td>小于100万元</td><td>1.10%</td>
+<h4>申购费率</h4><th>适用金额</th>${purchase}<b>友情提示：</b><h4>赎回费率</h4><th>适用期限</th><th>赎回费率</th>${redeem}<p>友情提示：</p>`;
+const feeA = parseFeePage(page('<th>原费率</th><th>天天基金优惠费率</th><td>小于100万元</td><td>1.30%</td><td>&nbsp;</td><td>0.13%</td><td>大于等于100万元</td><td>0.70%</td>', '<td>小于7天</td><td>1.50%</td><td>大于等于7天</td><td>0.00%</td>'));
+assert.deepEqual(feeA, { management: 0.8, custody: 0.2, service: 0, purchase: 1.3, discount: 0.13, redemption: [{ period: '小于7天', rate: 1.5 }, { period: '大于等于7天', rate: 0 }] });
+const feeC = parseFeePage(page('<th>费率</th><td>---</td><td>0.00%</td>', ''));
+assert.equal(feeC.purchase, 0);
+assert.equal(feeC.discount, null);
+assert.equal(parseFeePage('<html></html>'), null);
+assert.deepEqual(await collectFees(['9'], { cacheFile: '/nonexistent/fees.json', saveFile: null, fetchImpl: down }), { fees: {}, failed: ['9'] });
+
+const text = buildReport({ prev, snapshot: curr, diff, calendar: { source: 'szse' }, failed: ['1'], fees: { 3: feeA }, feeFailed: ['5'] });
+assert.match(text, /\[一般\] 2 F2：代销限额 10元 → 50元/);
+assert.match(text, /\[重要\] 3 F3：代销购买入口 开放 → 关闭/);
+assert.match(text, /3 \| F3 \| 关闭 \| 100元 \| 0\.80% \| 0\.20% \| 0\.00% \| 1\.00% \| 1\.30%（天天基金优惠0\.13%） \| 小于7天1\.50%；大于等于7天0\.00%/);
+assert.match(text, /2 \| F2 .*暂无/);
+assert.match(text, /警告：1 只基金页面/);
+assert.match(text, /警告：1 只基金费率/);
+assert.doesNotMatch(text, /999|日历/);
+assert.doesNotMatch(text.replace(/QDII|APP|F\d/g, ''), /[A-Za-z]/, 'report must be Chinese only');
 console.log('morning-monitor checks passed');

@@ -4,14 +4,15 @@
  * It reuses the existing collectors, parser and diff, and adds:
  *   1. a real trading-day check (Shenzhen Stock Exchange calendar, so holidays are skipped)
  *   2. protection against false changes when a fund page cannot be fetched
- *   3. a plain-text English report on stdout
+ *   3. fees for each buyable fund
+ *   4. a plain-text Chinese report on stdout
  *
  * Usage:
  *   node src/morning-monitor.js            # check calendar, collect, report, save baseline
  *   node src/morning-monitor.js --force    # run even on a non-trading day
  *   node src/morning-monitor.js --no-save  # do not touch data/
  *
- * First stdout line is always "STATUS: OK | NOT_TRADING_DAY | FAILED". Only FAILED exits with 1.
+ * First stdout line is always "状态：成功 | 非交易日 | 失败". Only 失败 exits with 1.
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -19,33 +20,26 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { diffSnapshots } from './diff.js';
 import { buildDailyPurchaseSummary } from './daily-summary.js';
+import { collectFees } from './fund-fees.js';
 import { appendJsonl, nowStr, readJson, todayStr, writeJson } from './store.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CALENDAR = 'https://www.szse.cn/api/report/exchange/onepersistenthour/monthList?month=';
-const TARGETS = { nasdaq100: 'Nasdaq-100', sp500: 'S&P 500' };
+const TARGETS = { nasdaq100: '纳斯达克100', sp500: '标普500' };
 /** Above this share of failed fund pages the run is not trusted and nothing is saved. */
 const MAX_FAILED_RATIO = 0.2;
 
-const FIELD_EN = {
-  status: 'status',
-  limit_amount: 'agent limit',
-  direct_limit_amount: 'direct limit',
-  redeem: 'redemption',
-  purchasable: 'agent buying',
+const FIELD_LABEL = {
+  status: '申购状态',
+  limit_amount: '代销限额',
+  direct_limit_amount: '直销限额',
+  redeem: '赎回状态',
+  purchasable: '代销购买入口',
 };
-const VALUE_EN = {
-  开放申购: 'open',
-  限大额: 'limited',
-  暂停申购: 'suspended',
-  封闭期: 'closed period',
-  场内交易: 'exchange only',
-  开放赎回: 'open',
-  暂停赎回: 'suspended',
-};
+const SEVERITY_LABEL = { high: '重要', medium: '一般', low: '次要' };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const money = (v) => `¥${Number(v).toLocaleString('en-US')}`;
+const money = (v) => `${Number(v).toLocaleString('en-US')}元`;
 
 /** Read one day from the exchange calendar reply. Returns null when the day is missing. */
 export function tradingDayFromCalendar(json, date) {
@@ -111,37 +105,52 @@ export function findChanges(prev, curr) {
 }
 
 const showValue = (field, v) => {
-  if (v === null || v === undefined) return 'none stated';
-  if (field === 'purchasable') return v ? 'open' : 'closed';
-  return field.endsWith('limit_amount') ? money(v) : VALUE_EN[v] || v;
+  if (v === null || v === undefined) return '未标明';
+  if (field === 'purchasable') return v ? '开放' : '关闭';
+  return field.endsWith('limit_amount') ? money(v) : v;
 };
 
-export function buildReport({ prev, snapshot, diff, calendar, failed = [], otherErrors = 0 }) {
+const rate = (v) => (v === null || v === undefined ? '未标明' : `${v.toFixed(2)}%`);
+
+/** 管理费 | 托管费 | 销售服务费 | 年费合计 | 申购费 | 赎回费 */
+export function feeCells(fee) {
+  if (!fee) return Array(6).fill('暂无');
+  const total = fee.management + fee.custody + (fee.service ?? 0);
+  const purchase = fee.discount === null ? rate(fee.purchase) : `${rate(fee.purchase)}（天天基金优惠${rate(fee.discount)}）`;
+  const redemption = fee.redemption.map((x) => `${x.period}${rate(x.rate)}`).join('；') || '未标明';
+  return [rate(fee.management), rate(fee.custody), rate(fee.service), rate(total), purchase, redemption];
+}
+
+/** Codes listed in the report, i.e. buyable in at least one channel. */
+export const buyableCodes = (snapshot) =>
+  buildDailyPurchaseSummary(snapshot).sections.flatMap((s) => s.funds.map((f) => f.code));
+
+export function buildReport({ prev, snapshot, diff, calendar, failed = [], otherErrors = 0, fees = {}, feeFailed = [] }) {
   const summary = buildDailyPurchaseSummary(snapshot);
   const byCode = new Map(snapshot.funds.map((f) => [f.code, f]));
   const { distribution: agent, direct } = summary.totals;
   const lines = [
-    `QDII purchase limits - ${snapshot.as_of} (collected ${snapshot.generated_at} Beijing time)`,
-    `Agent channels (Tiantian, Alipay): ${agent.count} funds buyable, ${money(agent.amount)}/day in total`,
-    `Direct (fund company app or site): ${direct.count} funds buyable, ${money(direct.amount)}/day in total`,
+    `QDII 申购限额日报 ${snapshot.as_of}（采集时间：北京时间 ${snapshot.generated_at}）`,
+    `代销渠道（天天基金、支付宝等）：${agent.count} 只可申购，每日限额合计 ${money(agent.amount)}`,
+    `直销渠道（基金公司官网或APP）：${direct.count} 只可申购，每日限额合计 ${money(direct.amount)}`,
     '',
     prev
-      ? `CHANGES since ${prev.generated_at}: ${diff.changes.length} changed, ${diff.added.length} new, ${diff.removed.length} removed`
-      : 'CHANGES: no earlier snapshot, this run is the baseline',
+      ? `【变动】与 ${prev.generated_at} 相比：变动 ${diff.changes.length} 只，新增 ${diff.added.length} 只，移除 ${diff.removed.length} 只`
+      : '【变动】没有历史数据，本次作为基线',
   ];
   for (const c of diff.changes) {
     const parts = c.fields.map(
-      (f) => `${FIELD_EN[f.field]} ${showValue(f.field, f.old_val)} -> ${showValue(f.field, f.new_val)}`
+      (f) => `${FIELD_LABEL[f.field]} ${showValue(f.field, f.old_val)} → ${showValue(f.field, f.new_val)}`
     );
-    lines.push(`- [${c.severity}] ${c.code} ${c.name}: ${parts.join('; ')}`);
+    lines.push(`- [${SEVERITY_LABEL[c.severity]}] ${c.code} ${c.name}：${parts.join('；')}`);
   }
-  for (const a of diff.added) lines.push(`- [new] ${a.code} ${a.name}: ${showValue('status', a.status)}`);
-  for (const r of diff.removed) lines.push(`- [removed] ${r.code} ${r.name}`);
+  for (const a of diff.added) lines.push(`- [新增] ${a.code} ${a.name}：${showValue('status', a.status)}`);
+  for (const r of diff.removed) lines.push(`- [移除] ${r.code} ${r.name}`);
 
   const cell = (f, channel, text) => {
-    if (text === '关闭') return 'closed';
+    if (text === '关闭') return '关闭';
     const v = channel === 'direct' ? f.direct_limit_amount : f.limit_amount;
-    return typeof v === 'number' ? money(v) : 'open, limit not stated';
+    return typeof v === 'number' ? money(v) : '开放（额度未标明）';
   };
   for (const s of summary.sections) {
     const rows = s.funds
@@ -158,19 +167,26 @@ export function buildReport({ prev, snapshot, diff, calendar, failed = [], other
         };
       })
       .sort((a, b) => b.best - a.best || a.f.code.localeCompare(b.f.code));
-    lines.push('', `${TARGETS[s.key]} - ${rows.length} funds buyable (code | fund | agent | direct)`);
+    lines.push('', `【${TARGETS[s.key]}】可申购 ${rows.length} 只`);
+    lines.push('代码 | 基金名称 | 代销限额 | 直销限额 | 管理费 | 托管费 | 销售服务费 | 年费合计 | 申购费 | 赎回费（按持有时间）');
     for (const r of rows) {
-      lines.push(`${r.f.code} | ${r.f.name}${r.f.limit_group ? ' *' : ''} | ${r.agent} | ${r.direct}`);
+      lines.push(
+        [r.f.code, `${r.f.name}${r.f.limit_group ? ' *' : ''}`, r.agent, r.direct, ...feeCells(fees[r.f.code])].join(' | ')
+      );
     }
   }
-  lines.push('', '* share classes of this fund use one combined daily limit');
-  if (failed.length) {
-    lines.push(`WARNING: ${failed.length} fund pages failed, old values kept: ${failed.join(', ')}`);
+  lines.push(
+    '',
+    '* 该基金各类份额合并计算每日限额',
+    '年费合计 = 管理费 + 托管费 + 销售服务费，每日从基金净值中扣除，不需要另外支付；未标明的项目按 0 计算。',
+    '申购费为最低金额档的费率，赎回费为天天基金公布的费率；直销渠道的实际费率可能不同，以基金公司为准。'
+  );
+  if (failed.length) lines.push(`警告：${failed.length} 只基金页面抓取失败，沿用旧数据：${failed.join('、')}`);
+  if (otherErrors) lines.push(`警告：${otherErrors} 项公告或目录检查失败，直销限额可能不是最新`);
+  if (feeFailed.length) {
+    lines.push(`警告：${feeFailed.length} 只基金费率更新失败，显示旧费率或“暂无”：${feeFailed.join('、')}`);
   }
-  if (otherErrors) lines.push(`WARNING: ${otherErrors} announcement checks failed, direct limits may be old`);
-  if (calendar.source !== 'szse') {
-    lines.push('WARNING: exchange calendar not reachable, used Mon-Fri. Today may be a holiday.');
-  }
+  if (calendar.source !== 'szse') lines.push('警告：无法访问交易所日历，仅按周一至周五判断，今天可能是节假日。');
   return lines.join('\n');
 }
 
@@ -181,7 +197,7 @@ async function main() {
 
   const calendar = await checkTradingDay(today);
   if (!calendar.open && !force) {
-    console.log(`STATUS: NOT_TRADING_DAY\n${today} is not a China trading day (${calendar.source}).`);
+    console.log(`状态：非交易日\n${today} 不是A股交易日，今天不采集。`);
     return;
   }
 
@@ -205,13 +221,18 @@ async function main() {
 
     const failed = raw.collect_errors.filter((e) => e.stage === 'distribution-page').map((e) => e.code);
     if (failed.length > raw.funds.length * MAX_FAILED_RATIO) {
-      throw new Error(`${failed.length} of ${raw.funds.length} fund pages failed; result not trusted, nothing saved`);
+      throw new Error(`${raw.funds.length} 只基金中有 ${failed.length} 只页面抓取失败，结果不可信，未保存数据`);
     }
 
     const snapshot = carryOverFailed(prev, raw, failed);
     const diff = prev ? findChanges(prev, snapshot) : { changes: [], added: [], removed: [] };
     const otherErrors = raw.collect_errors.length - failed.length;
-    const report = buildReport({ prev, snapshot, diff, calendar, failed, otherErrors });
+    const feeFile = path.join(dataDir, 'fees.json');
+    const { fees, failed: feeFailed } = await collectFees(buyableCodes(snapshot), {
+      cacheFile: feeFile,
+      saveFile: save ? feeFile : null,
+    });
+    const report = buildReport({ prev, snapshot, diff, calendar, failed, otherErrors, fees, feeFailed });
 
     if (save) {
       writeJson(path.join(dataDir, 'latest.json'), snapshot);
@@ -229,7 +250,7 @@ async function main() {
         }))
       );
     }
-    console.log(`STATUS: OK\n${report}`);
+    console.log(`状态：成功\n${report}`);
   } finally {
     fs.rmSync(work, { recursive: true, force: true });
   }
@@ -238,7 +259,7 @@ async function main() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   process.env.TZ = 'Asia/Shanghai'; // all dates in this project are Beijing dates
   main().catch((e) => {
-    console.log(`STATUS: FAILED\n${e.message}`);
+    console.log(`状态：失败\n${e.message}`);
     process.exitCode = 1;
   });
 }
